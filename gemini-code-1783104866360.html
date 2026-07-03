@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FIRST LOVE BITES | Premium Grilled Meats</title>
+    <style>
+        /* Global Styles & Variables */
+        :root {
+            --primary: #FFCC00; /* Vibrant Gold/Yellow */
+            --dark: #121212;    /* Deep Matte Black */
+            --dark-gray: #1E1E1E;
+            --light: #F5F5F5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: var(--light);
+            scroll-behavior: smooth;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background-color: rgba(18, 18, 18, 0.95);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 204, 0, 0.1);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 0 8%;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.85)), url('https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            text-transform: uppercase;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            font-weight: 900;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+            display: block;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 40px;
+            color: #CCCCCC;
+            border-left: 4px solid var(--primary);
+            padding-left: 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: var(--dark);
+            padding: 15px 35px;
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 4px;
+            transition: transform 0.3s, background-color 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            background-color: #E6B800;
+        }
+
+        /* Menu Section */
+        .section {
+            padding: 100px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            margin-bottom: 60px;
+            font-weight: 800;
+            position: relative;
+        }
+
+        .section-title span {
+            color: var(--primary);
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--primary);
+            margin: 15px auto 0;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 100px));
+            gap: 40px;
+            justify-content: center;
+        }
+
+        .menu-item {
+            background-color: var(--dark-gray);
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #2A2A2A;
+            transition: transform 0.3s;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .menu-img {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .menu-info {
+            padding: 25px;
+        }
+
+        .menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .menu-title {
+            font-size: 1.3rem;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .menu-price {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .menu-desc {
+            color: #999;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* Experience/Service Section */
+        .experience {
+            background-color: var(--dark-gray);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            padding: 0;
+        }
+
+        .exp-col {
+            flex: 1;
+            min-width: 300px;
+            padding: 8% 8%;
+        }
+
+        .exp-img {
+            background: url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1000&q=80') no-repeat center center/cover;
+            height: 600px;
+        }
+
+        .service-list {
+            list-style: none;
+            margin-top: 30px;
+        }
+
+        .service-list li {
+            margin-bottom: 25px;
+            position: relative;
+            padding-left: 35px;
+            font-size: 1.1rem;
+        }
+
+        .service-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: 900;
+            font-size: 1.3rem;
+        }
+
+        /* Footer / Contact */
+        footer {
+            background-color: #0A0A0A;
+            padding: 60px 8% 30px;
+            border-top: 2px solid var(--primary);
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+            text-align: left;
+        }
+
+        .footer-box {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 20px;
+        }
+
+        .footer-box h3 {
+            color: var(--primary);
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+        }
+
+        .footer-box p {
+            color: #999;
+            line-height: 1.8;
+        }
+
+        .copyright {
+            color: #555;
+            font-size: 0.9rem;
+            border-top: 1px solid #1A1A1A;
+            padding-top: 20px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.8rem; }
+            .nav-links { display: none; } /* Simplified for mobile */
+            .exp-img { height: 350px; }
+            .footer-content { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <nav>
+        <div class="logo">First<span>Love</span>Bites</div>
+        <ul class="nav-links">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#menu">The Grill</a></li>
+            <li><a href="#experience">Our Service</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <h1>Crafted with Fire.<br><span>Served Divine.</span></h1>
+        <p>Experience the ultimate taste of premium, charcoal artisanal sausages and prime cuts grilled to smoky, succulent perfection.</p>
+        <a href="#menu" class="btn">View the Menu</a>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="section">
+        <h2 class="section-title">From <span>The Grill</span></h2>
+        <div class="menu-grid">
+            
+            <!-- Item 1 -->
+            <div class="menu-item">
+                <div class="menu-img" style="background-image: url('https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="menu-info">
+                    <div class="menu-header">
+                        <h3 class="menu-title">Mega combo</h3>
+                        <span class="menu-price">9.99 GHC</span>
+                    </div>
+                    <p class="menu-desc">Fat burger, rich beef  and chicken patties base tastes. There are burgers and there is this burger. a decision you will never regret</p>
+                </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="menu-item">
+                <div class="menu-img" style="background-image: url('https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="menu-info">
+                    <div class="menu-header">
+                        <h3 class="menu-title">Marinated hot spiced chicken, Anagkazo combo</h3>
+                        <span class="menu-price">9.99 GHC</span>
+                    </div>
+                    <p class="menu-desc">Juicy chicken marinated in our own special blend for the best flavour and your savour.</p>
+                </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="menu-item">
+                <div class="menu-item"></div>
+                <div class="menu-img" style="background-image: url('https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="menu-info">
+                    <div class="menu-header">
+                        <h3 class="menu-title">Spiced Sausages Craft</h3>
+                        <span class="menu-price">9.99 GHC</span>
+                    </div>
+                    <p class="menu-desc">A fiery blend of premium cuts and fresh Sausages, chicken and burgers, delivering a bold kick balanced with a smooth, smokey finish.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Service / Experience Section -->
+    <section id="experience" class="experience">
+        <div class="exp-col exp-img"></div>
+        <div class="exp-col">
+            <h2 class="section-title" style="text-align: left; margin-bottom: 30px;">The <span> Divine Aesthetic</span> of Service</h2>
+            <p style="color: #BBB; line-height: 1.6;">We believe great food is only half the battle. Our culinary philosophy centers on a dramatic, raw open-flame aesthetic paired with highly synchronized, attentive service.</p>
+            
+            <ul class="service-list">
+                <li><strong>Live-Fire Experience:</strong> Watch your selection masterfully prepared over curated Charcoal.</li>
+                <li><strong>Artisanal Sourcing:</strong> Every cut of meat and sausage casing is ethically sourced from local farms.</li>
+                <li><strong>Premium Catering:</strong> Bringing our signature black-and-gold visual style and custom grills straight to your abode.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-box">
+                <h3>First love bites</h3>
+                <p>Redefining street-side and premium meat grilling. Bold colors, bolder flavors.</p>
+            </div>
+            <div class="footer-box">
+                <h3>Hours</h3>
+                <p>Monday - Saturday<br>6:00 PM - 11:00 PM</p>
+            </div>
+            <div class="footer-box">
+                <h3>Find Us</h3>
+                <p>In front of Chamber of Mines Hall<br>UNIVERSITY OF MINES AND GTECHNOLOGY<br>lefrankedwards@gmail.com</p>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 FIRST LOVE BITES. All Rights Reserved. Mastered on the Flame.
+        </div>
+    </footer>
+
+</body>
+</html>
